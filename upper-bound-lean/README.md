@@ -68,5 +68,5 @@ adapting the CC-BY-NC-SA-4.0 Lean 4 framework (Copyright (c) 2026 Anders Houlber
   `Tet/CertExt2.lean`, `Tet/CertExt2G.lean`, `Tet/CertExt2H.lean`,
   and `Tet/CertExt2M0.lean`–`Tet/CertExt2M3.lean`.
 
-Released under `CC-BY-NC-SA-4.0` as described in `LICENSE`.
+Released under `CC-BY-NC-SA-4.0` as described in [`../LICENSE`](../LICENSE).
 Note: the inherited NonCommercial term restricts reuse in MIT/Apache-2.0 libraries such as Mathlib.

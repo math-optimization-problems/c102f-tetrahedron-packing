@@ -16,5 +16,5 @@ Copyright (c) 2026 G. Du (degree-34 witness, certificate modules, and proof asse
 adapting the CC-BY-NC-SA-4.0 base framework (Copyright (c) 2026 Anders Houlberg):
 `Challenge.lean`, `Solution.lean`, `Tet/Defs.lean`, `Tet/PackingBound.lean`,
 `Tet/CholeskyNat.lean`, `Tet/Geometry.lean`, and `Tet/PolyInterp.lean`.
-Released under `CC-BY-NC-SA-4.0` (see [`upper-bound-lean/LICENSE`](upper-bound-lean/LICENSE)).
+Released under `CC-BY-NC-SA-4.0` (see [`LICENSE`](LICENSE)).
 Note: the inherited NonCommercial term restricts reuse in MIT/Apache-2.0 libraries such as Mathlib.
