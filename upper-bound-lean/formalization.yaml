@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "C_102f: Upper bound delta_T(T) <= 367483/1000000"
+  description: >-
+    Lean 4.36.0 proof that the translative packing density of the regular tetrahedron
+    in R^3 satisfies delta_T(T) <= 367483/1000000 = 0.367483, improving 0.367565074
+    (Houlberg 2026), 0.368333384 (Putz 2016), and 0.374568355 (Dostert et al. 2017).
+    Uses a Cohn-Elkies LP bound with a degree-34 tetrahedral-symmetric witness
+    certified by exact integer arithmetic.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+  msc2020:
+    - "52C17"
+    - "90C22"
+
+sources:
+  - title: "Optimization problems: constant 102f (regular tetrahedron translative packing density)"
+    authors:
+      - "Damek Davis"
+      - "Paata Ivanisvili"
+      - "Terence Tao"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/102f.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/102f.md"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and comparison table for constant 102f."
+  - title: "New Upper Bounds for the Density of Translative Packings of Three-Dimensional Convex Bodies with Tetrahedral Symmetry"
+    authors:
+      - "Maria Dostert"
+      - "Cristobal Guzman"
+      - "Fernando Mario de Oliveira Filho"
+      - "Frank Vallentin"
+    id: "https://doi.org/10.1007/s00454-017-9882-y"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00454-017-9882-y"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Discrete & Computational Geometry 58 (2017), no. 2, 449-481 (doi:10.1007/s00454-017-9882-y)."
+  - title: "Translative packing density of the regular tetrahedron (0.368333384)"
+    authors:
+      - "Sebastian Pütz"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/102f.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/102f.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior upper bound 0.368333384 (2016) as cited in the teorth/optimizationproblems constant 102f table."
+  - title: "Regular tetrahedron translative packing Lean 4 formalization (0.367565074)"
+    authors:
+      - "Anders Houlberg"
+    id: "https://github.com/joangorting/ainders-tetrahedron-translative-palomar"
+    type: "other"
+    location: "https://github.com/joangorting/ainders-tetrahedron-translative-palomar/tree/ddef4fb"
+    relationship: "adapts"
+    license: "CC-BY-NC-SA-4.0"
+    author_endorsement: "not-contacted"
+    note: "Palomar ID PALOMAR-2026-12-22-000166 v1 (commit ddef4fb). Adapts the CC-BY-NC-SA-4.0 Challenge.lean, Solution.lean, Tet/Defs.lean, Tet/PackingBound.lean, Tet/CholeskyNat.lean, Tet/Geometry.lean, and Tet/PolyInterp.lean infrastructure."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Assisted with Lean 4.36.0 formalization, exact integer certificate generation, and build verification against the locked rational bound."
+
+review:
+  status: "unreviewed"
+  notes: "No independent human review."
+
+status:
+  scope: >-
+    Proves Tet.upper_bound (deltaT <= 367483/1000000) and Tet.tet_beats_prior_records
+    in Lean 4.36.0 with Mathlib v4.36.0. The only sorry declarations are the two
+    comparator challenge stubs in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Tet.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Tet.tet_beats_prior_records"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+alignment:
+  mode: "full"
+  namespace: "Tet"
+  statements:
+    - source: "Tao optimizationproblems constant 102f, upper bound delta_T(T) <= 367483/1000000"
+      lean: "Tet.upper_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Tao optimizationproblems constant 102f, strict improvement over 0.367565074, 0.368333384, and 0.374568355"
+      lean: "Tet.tet_beats_prior_records"
+      module: "Solution"
+      status: "proved"
+
+fidelity:
+  divergences:
+    - "The degree-34 proof introduces a new witness and replaces monolithic evaluation with base-(2^512, 2^9216) packed arithmetic and exact Bernstein certificates; the problem definition in Challenge.lean matches Tet/Defs.lean verbatim."
+
+acknowledgements: >-
+  Acknowledges Anders Houlberg for the CC-BY-NC-SA-4.0 regular tetrahedron Lean 4
+  problem specification and base infrastructure, Dostert, Guzman, de Oliveira Filho,
+  and Vallentin (doi:10.1007/s00454-017-9882-y), Putz (2016), Damek Davis, Paata
+  Ivanisvili, and Terence Tao for the optimizationproblems database, and the
+  Lean 4 / Mathlib4 community.
